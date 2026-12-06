@@ -7,7 +7,6 @@ const resources = {
             "nav.activities": "Activities",
             "nav.about": "About",
             "nav.contact": "Contact",
-            "hero.badge": "System Ready",
             "hero.subtitle1": "Software Engineer",
             "hero.subtitle2": "Machine Learning Engineer",
             "activities.title": "Achievements & Activities",
@@ -71,7 +70,6 @@ const resources = {
             "nav.activities": "活動",
             "nav.about": "自己紹介",
             "nav.contact": "連絡先",
-            "hero.badge": "System Ready",
             "hero.subtitle1": "ソフトウェアエンジニア",
             "hero.subtitle2": "機械学習エンジニア",
             "activities.title": "実績と活動",
@@ -173,6 +171,9 @@ function updateLangButton() {
 }
 
 // Theme toggling
+const sunSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
+const moonSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
 const themeToggleBtn = document.getElementById('theme-toggle');
 let defaultTheme = 'light';
 if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -194,32 +195,9 @@ if (themeToggleBtn) {
 
 function updateThemeButton(theme) {
     if (themeToggleBtn) {
-        themeToggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        themeToggleBtn.innerHTML = theme === 'dark' ? sunSVG : moonSVG;
     }
 }
-
-// Typewriter
-const greetingText = document.getElementById('ai-greeting');
-const textToType = '> Initializing portfolio... \n> Hello World.';
-let i = 0;
-
-function typeWriter() {
-    if (i < textToType.length && greetingText) {
-        if (textToType.charAt(i) === '\n') {
-            greetingText.innerHTML += '<br/>';
-        } else {
-            greetingText.innerHTML += textToType.charAt(i);
-        }
-        i++;
-        setTimeout(typeWriter, Math.random() * 50 + 50); // random delay 50-100ms
-    }
-    // Typing indicator removing logic deleted as requested
-}
-
-// Start typing effect on load
-window.addEventListener('load', () => {
-    setTimeout(typeWriter, 500);
-});
 
 // Smooth scrolling for navigation
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
