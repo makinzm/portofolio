@@ -36,3 +36,8 @@ Verdict: approved (LGTM), with two test-only nits (site behavior itself was alre
 - LOW: `tests/main-interactivity.test.js` theme-toggle test only checked that *an* svg existed after clicking, not that the icon actually swapped. Fixed to assert the svg's class goes from icon-moon to icon-sun (or vice versa).
 - Re-verified myself: reintroduced the mobile blur as a mutation test — the fixed test now fails as expected, then restored style.css and confirmed 19/19 pass again.
 - Final check: `npm test` -> 19/19 passing. `npm run build` -> succeeds.
+
+## Post-merge-prep follow-up: local npm setup was broken
+User followed the README's setup steps (`mise install` then `npm install`) and got `npm: command not found`. Diagnosed with `mise doctor`: mise was never activated in their shell at all (`activated: no`, `shims_on_path: no`) -- the npm shim existed on disk but nothing put it on PATH. Root cause was in their chezmoi-managed `~/.zshrc`, not in this repo, but the README's "pick one" phrasing for the activation step also made it easy to skip.
+- Added `eval "$(mise activate zsh)"` to `~/.local/share/chezmoi/dot_zshrc`, applied, committed (`8041ca2`), pushed.
+- Rewrote README's Setup section so shell activation reads as a precondition rather than an optional list item, and added a `mise doctor` check for the `command not found` symptom. Committed (`8ef761d`), pushed, CI green.
