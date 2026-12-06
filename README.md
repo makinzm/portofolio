@@ -13,12 +13,12 @@ mise install
 
 This installs the pinned Node.js version, which already bundles `npm` — there is no separate `npm` tool to install.
 
-`node`/`npm` are only on your `PATH` inside a shell where mise is active. Pick one:
+**Installing the tool is not enough.** `mise install` puts Node/npm on disk, but a plain `npm` won't be on your shell's `PATH` until mise is hooked into that shell — run `mise doctor` and check for `activated: no` / `shims_on_path: no` if `npm: command not found` happens. Fix it with exactly one of:
 
-- **Per command** (no shell setup needed): prefix commands with `mise exec --`, e.g. `mise exec -- npm install`.
-- **Every shell** (recommended for regular use): add mise's shell activation to your shell config, e.g. for zsh add `eval "$(mise activate zsh)"` to `~/.zshrc` (see mise's [shell setup docs](https://mise.jdx.dev/getting-started.html#activate-mise) for other shells), then open a new shell. After that, plain `npm`/`node` resolve to the pinned version automatically.
+- **Prefix every command** (works immediately, no shell setup): `mise exec -- npm install`, `mise exec -- npm run dev`, etc.
+- **Activate mise for your shell** (one-time, recommended): add mise's activation to your shell config — for zsh, `eval "$(mise activate zsh)"` in `~/.zshrc` (see mise's [shell setup docs](https://mise.jdx.dev/getting-started.html#activate-mise) for other shells) — then open a *new* shell. After that, plain `npm`/`node` resolve automatically, in this repo and any other that pins a tool via mise.
 
-Then install dependencies:
+Once one of those is in place, install dependencies:
 
 ```sh
 npm install
