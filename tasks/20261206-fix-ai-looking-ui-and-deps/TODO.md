@@ -27,6 +27,6 @@
 - [x] DA review round 2: approved (LGTM) with 2 test-only nits. Both fixed and mutation-verified.
 
 ## Shipping
-- [ ] Commit changes.
-- [ ] Push branch, open PR against `makinzm/portofolio` main.
-- [ ] Watch CI to green.
+- [x] Commit changes (2 commits: deps fix, design fix).
+- [x] Push branch, open PR against `makinzm/portofolio` main: https://github.com/makinzm/portofolio/pull/7
+- [x] Watch CI to green: `Test` workflow passed on run 47602060436.
